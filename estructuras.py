@@ -139,6 +139,10 @@ class ListaDoble:
     def ordenar_insercion(self, clave) -> None: ... # F2
     def ordenar_merge(self, clave) -> None: ... # F3, D5
 class Pila:
+    def __init__(self):
+        self._cima = None
+        self.n = 0
+   
     def apilar(self, x) -> None: 
         nuevo_nodo = Nodo(x)
         nuevo_nodo.sig = self.cima
