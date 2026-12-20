@@ -10,10 +10,47 @@ class ListaDoble:
         self.ultimo = None
         self.n = 0
         
-    def es_vacia(self) -> bool: ...
-    def __len__(self) -> int: ...
-    def insertar_final(self, dato) -> Nodo: ...
-    def insertar_despues(self, nodo: Nodo, dato) -> Nodo: ...
+    def es_vacia(self) -> bool: 
+        """devuelve un true si la lista enlazada esta vacia"""
+        return self.n == 0
+
+    def __len__(self) -> int: 
+        return self.n
+    
+    def insertar_final(self, dato) -> Nodo: 
+        nuevo_nodo= Nodo(dato)
+        if self.es_vacia():
+            self.primero= nuevo_nodo
+            self.ultimo= nuevo_nodo
+        else:
+            nuevo_nodo.ant= self.ultimo
+            self.ultimo.sig= nuevo_nodo
+            self.ultimo= nuevo_nodo
+        self.n += 1
+        return nuevo_nodo
+
+    
+    def insertar_despues(self, nodo: Nodo, dato) -> Nodo: 
+        if nodo is None:
+            if self.es_vacia():
+                return self.insertar_final(dato)
+            raise ValueError("nodo no puede ser none si lista no esta vacia")
+
+        nuevo_nodo= Nodo(dato)
+        nuevo_nodo.ant= nodo
+        nuevo_nodo.sig= nodo.sig
+        if nodo.sig is None:      
+            self.ultimo = nuevo_nodo
+        else:                     
+            nodo.sig.ant = nuevo_nodo
+
+        nodo.sig = nuevo_nodo
+        self.n += 1
+        return nuevo_nodo
+
+
+
+
     def insertar_en(self, i: int, dato) -> Nodo: ...
     def eliminar(self, nodo: Nodo) -> None: ...
     def buscar(self, id: str) -> Nodo | None: ... # E1
