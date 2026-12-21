@@ -138,6 +138,7 @@ class ListaDoble:
     def invertir(self) -> None: ... # D3
     def ordenar_insercion(self, clave) -> None: ... # F2
     def ordenar_merge(self, clave) -> None: ... # F3, D5
+
 class Pila:
     def __init__(self):
         self._cima = None
@@ -168,8 +169,36 @@ class Pila:
         return self.n == 0
     
 class Cola:
-    def encolar(self, x) -> None: ...
-    def desencolar(self): ... # IndexError si está vacía
-    def frente(self): ...
-    def es_vacia(self) -> bool: ...
-    def __len__(self) -> int: ...
+    def __init__(self):
+        self.primero = None
+        self.ultimo = None
+        self.n = 0
+    def encolar(self, x):
+        nuevo = Nodo(x)
+        if self.primero is None:
+            self.primero = nuevo
+            self.ultimo = nuevo
+            self.n += 1
+        else:
+            self.ultimo.sig = nuevo
+            self.ultimo = nuevo
+            self.n += 1
+    def desencolar(self):
+        if self.primero is None:
+            IndexError # IndexError si está vacía           
+        else:
+            self.primero.sig.ant = None
+            self.primero = self.primero.sig
+            self.n -= 1
+    def frente(self):
+        if self.primero is None:
+            raise IndexError("La cola está vacía")
+        return self.primero.dato
+        
+    def es_vacia(self) -> bool: 
+        if self.primero is None:
+            return True
+        else:
+            return False
+    def __len__(self) -> int:
+        return self.n
