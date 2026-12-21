@@ -5,10 +5,11 @@ class Nodo:
         self.sig = None
 
 class ListaDoble:
-    def __init__(self):
+    def __init__(self, dato):
         self.primero = None
         self.ultimo = None
         self.n = 0
+
         
     def es_vacia(self) -> bool: ...
     def __len__(self) -> int: ...
