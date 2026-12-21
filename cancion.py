@@ -11,6 +11,10 @@ def cambiar_duracion(segundos: int) -> str:
 
 
 class Cancion:
+    @staticmethod
+    def formatear_duracion(segundos: int) -> str:
+        return cambiar_duracion(segundos)
+
     """Representa una canción con su id, título, artista y duración en segundos."""
     def __init__(self, id: str, titulo: str, artista: str, duracion: int):
         self.id = id
