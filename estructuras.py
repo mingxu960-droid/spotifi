@@ -145,15 +145,15 @@ class Pila:
    
     def apilar(self, x) -> None: 
         nuevo_nodo = Nodo(x)
-        nuevo_nodo.sig = self.cima
-        self.cima = nuevo_nodo
+        nuevo_nodo.sig = self._cima
+        self._cima = nuevo_nodo
         self.n += 1
 
     def desapilar(self):  # IndexError si está vacía
-        if self.cima is None:
+        if self._cima is None:
             raise IndexError("La pila está vacía")
-        nodo = self.cima
-        self.cima = nodo.sig
+        nodo = self._cima
+        self._cima = nodo.sig
         nodo.sig = None
         self.n -= 1
         return nodo.dato
@@ -166,6 +166,7 @@ class Pila:
     def es_vacia(self) -> bool: 
 
         return self.n == 0
+    
 class Cola:
     def encolar(self, x) -> None: ...
     def desencolar(self): ... # IndexError si está vacía
