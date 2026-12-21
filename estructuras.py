@@ -130,14 +130,15 @@ class ListaDoble:
             actual = actual.sig # es para avanzar 
             posicion += 1
         raise ValueError("El nodo no está en la lista")
-    
-    def duracion_total_rec(self) -> int:
-        if nodo is None:
-            nodo = self.primero
-        if nodo is None:
-            return 0
 
-        return nodo.dato.duracion + ( self.duracion_total_rec(nodo.sig) if nodo.sig is not None else 0)
+  #parte de marc  
+    def duracion_total_rec(self) -> int:
+        def _sumar(nodo: Nodo | None) -> int:
+            if nodo is None:
+                return 0
+            return nodo.dato.duracion + _sumar(nodo.sig)
+
+        return _sumar(self.primero)
 
     def duracion_total_iter(self) -> int: 
         total = 0
@@ -149,58 +150,60 @@ class ListaDoble:
 
         return total
 
-    def canciones_de(self, artista: str) -> list[str]: 
-        canciones = []
-        actual = self.primero
+    def canciones_de(self, artista: str) -> list[str]:
+        def _buscar(nodo: Nodo | None) -> list[str]:
+            if nodo is None:
+                return []
+            resto = _buscar(nodo.sig)
+            if nodo.dato.artista == artista:
+                return [nodo.dato.id] + resto
+            return resto
 
-        while actual is not None:
-            if actual.dato.artista == artista:
-                canciones.append(actual.dato.titulo)
-            actual = actual.sig
+        return _buscar(self.primero)
 
-        return canciones
-    
+
     def invertir(self) -> None:
-        actual = self.primero
+        def _invertir_nodo(nodo: Nodo | None) -> None:
+            if nodo is None:
+                return
+            siguiente = nodo.sig
+            nodo.ant, nodo.sig = nodo.sig, nodo.ant
+            _invertir_nodo(siguiente)
 
-        while actual is not None:
-            actual.ant, actual.sig = actual.sig, actual.ant
-            actual = actual.ant
-
+        _invertir_nodo(self.primero)
         self.primero, self.ultimo = self.ultimo, self.primero
 
     def ordenar_insercion(self, clave) -> None:
         actual = self.primero.sig if self.primero is not None else None
 
         while actual is not None:
-
             siguiente = actual.sig
             anterior = actual.ant
 
-        while anterior is not None and clave(anterior.dato) > clave(actual.dato):
-            anterior = anterior.ant
+            while anterior is not None and clave(anterior.dato) > clave(actual.dato):
+                anterior = anterior.ant
 
-        if anterior is not actual.ant:
-            # Sacar el nodo de su posicion actual
-            actual.ant.sig = actual.sig
-            if actual.sig is not None:
-                actual.sig.ant = actual.ant
-            else:
-                self.ultimo = actual.ant
+            if anterior is not actual.ant:
+                # Sacar el nodo de su posicion actual
+                actual.ant.sig = actual.sig
+                if actual.sig is not None:
+                    actual.sig.ant = actual.ant
+                else:
+                    self.ultimo = actual.ant
 
-            # Insertarlo al principio o despues del nodo adecuado
-            if anterior is None:
-                actual.ant = None
-                actual.sig = self.primero
-                self.primero.ant = actual
-                self.primero = actual
-            else:
-                actual.sig = anterior.sig
-                actual.ant = anterior
-                anterior.sig.ant = actual
-                anterior.sig = actual
+                # Insertarlo al principio o despues del nodo adecuado
+                if anterior is None:
+                    actual.ant = None
+                    actual.sig = self.primero
+                    self.primero.ant = actual
+                    self.primero = actual
+                else:
+                    actual.sig = anterior.sig
+                    actual.ant = anterior
+                    anterior.sig.ant = actual
+                    anterior.sig = actual
 
-        actual = siguiente
+            actual = siguiente
 
     def ordenar_merge(self, clave) -> None:
 
@@ -215,9 +218,9 @@ class ListaDoble:
                 lento = lento.sig
                 rapido = rapido.sig.sig
 
-                mitad = lento.sig
-                lento.sig = None
-                mitad.ant = None
+            mitad = lento.sig
+            lento.sig = None
+            mitad.ant = None
 
             izquierda = dividir_y_ordenar(inicio)
             derecha = dividir_y_ordenar(mitad)
@@ -229,22 +232,24 @@ class ListaDoble:
             ultimo = None
 
             while izquierda is not None or derecha is not None:
-                if derecha is None or ( izquierda is not None and clave(izquierda.dato) <= clave(derecha.dato)):
+                if derecha is None or (
+                    izquierda is not None and clave(izquierda.dato) <= clave(derecha.dato)
+                ):
                     elegido = izquierda
                     izquierda = izquierda.sig
-            else:
-                elegido = derecha
-                derecha = derecha.sig
+                else:
+                    elegido = derecha
+                    derecha = derecha.sig
 
-            elegido.ant = ultimo
-            elegido.sig = None
+                elegido.ant = ultimo
+                elegido.sig = None
 
-            if ultimo is None:
-                primero = elegido
-            else:
-                ultimo.sig = elegido
+                if ultimo is None:
+                    primero = elegido
+                else:
+                    ultimo.sig = elegido
 
-            ultimo = elegido
+                ultimo = elegido
 
             return primero
 
@@ -252,9 +257,15 @@ class ListaDoble:
 
         actual = self.primero
         self.ultimo = None
+        actual = self.primero
+        self.ultimo = None
         while actual is not None:
             self.ultimo = actual
-        actual = actual.sig
+            actual = actual.sig
+
+        
+
+#acaba parte de marc
 
 class Pila:
     def __init__(self):
