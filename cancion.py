@@ -4,7 +4,7 @@ def cambiar_duracion(segundos: int) -> str:
         horas = segundos//3600
         minutos= (segundos % 3600)//60
         segs=segundos %60
-        return f"{horas} : {minutos:02d}:{segs:02d}"
+        return f"{horas}:{minutos:02d}:{segs:02d}"
     minutos = segundos // 60
     segs = segundos % 60
     return f"{minutos}:{segs:02d}"
