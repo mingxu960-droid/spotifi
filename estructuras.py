@@ -5,7 +5,7 @@ class Nodo:
         self.sig = None
 
 class ListaDoble:
-    def __init__(self, dato):
+    def __init__(self):
         self.primero = None
         self.ultimo = None
         self.n = 0
@@ -256,8 +256,7 @@ class ListaDoble:
 
         self.primero = dividir_y_ordenar(self.primero)
 
-        actual = self.primero
-        self.ultimo = None
+        
         actual = self.primero
         self.ultimo = None
         while actual is not None:
