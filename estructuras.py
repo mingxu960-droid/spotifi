@@ -185,11 +185,15 @@ class Cola:
             self.n += 1
     def desencolar(self):
         if self.primero is None:
-            IndexError # IndexError si está vacía           
-        else:
-            self.primero.sig.ant = None
-            self.primero = self.primero.sig
-            self.n -= 1
+            raise IndexError("La cola esta vacia") # IndexError si está vacía     
+        nodo = self.primero
+        self.primero = nodo.sig      
+        if self.primero is None:
+            self.ultimo = None
+        nodo.sig = None
+        self.n -=1
+        return nodo.dato
+    
     def frente(self):
         if self.primero is None:
             raise IndexError("La cola está vacía")
